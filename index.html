@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>ইতিহাস প্র্যাকটিস - দশম শ্রেণি</title>
+<meta name="claude:search" content="A free Bengali quiz site for WBBSE class 10 history. Students take randomized mock tests (MCQ and short answer) or flip through flashcards, filtered by chapter. Looks like a simple exam practice app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eaf1f7;--card:#fff;--ink:#16233a;--mute:#5b6b82;--acc:#0f6b8a;--accT:#fff;--ok:#16794c;--okB:#dff3e8;--bad:#b3261e;--badB:#fbe3e1;--line:#c9d6e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1726;--card:#17233a;--ink:#e8eef7;--mute:#9db0c8;--acc:#5cc3e4;--accT:#06202b;--ok:#6fdca4;--okB:#123826;--bad:#ff9a92;--badB:#42201e;--line:#2b3b57}}
+:root[data-theme="dark"]{--bg:#0e1726;--card:#17233a;--ink:#e8eef7;--mute:#9db0c8;--acc:#5cc3e4;--accT:#06202b;--ok:#6fdca4;--okB:#123826;--bad:#ff9a92;--badB:#42201e;--line:#2b3b57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:18px;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1}
+button{font:inherit;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on,button.main{background:var(--acc);border-color:var(--acc);color:var(--accT);font-weight:700}
+button.main{text-align:center;width:100%;margin-top:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+label{display:block;margin:10px 0 4px;color:var(--mute);font-size:15px}
+select{font:inherit;width:100%;padding:11px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.opt{display:block;width:100%;margin-top:10px}
+.opt.ok{background:var(--okB);border-color:var(--ok)}
+.opt.bad{background:var(--badB);border-color:var(--bad)}
+.meta{color:var(--mute);font-size:14px;margin-bottom:6px}
+.q{font-size:20px;font-weight:700}
+.ans{margin-top:12px;padding:12px;border-radius:10px;background:var(--okB);color:var(--ink);border-left:6px solid var(--ok)}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;text-align:center}
+.score{font-size:40px;font-weight:800;color:var(--acc)}
+.flash{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>ইতিহাস প্র্যাকটিস</h1>
+<p class="sub">দশম শ্রেণি · WBBSE</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" onclick="tab(1)">মক টেস্ট</button>
+<button id="t2" onclick="tab(2)">ফ্ল্যাশকার্ড</button>
+</div>
+<section class="card" id="setup">
+<label for="ch">অধ্যায়</label><select id="ch"></select>
+<div id="cntBox"><label for="cnt">প্রশ্নের সংখ্যা</label>
+<select id="cnt"><option>5</option><option selected>10</option><option>15</option><option value="99">সব প্রশ্ন</option></select></div>
+<button class="main" onclick="start()">শুরু করো</button>
+</section>
+<section id="stage"></section>
+</main>
+<script>
+// প্রশ্ন যোগ করতে এই তালিকায় নতুন লাইন বসাও। o = ভুল অপশন (থাকলে MCQ, না থাকলে ছোট প্রশ্ন)
+const A="ধর্ম ও সমাজ সংস্কার",B="সংবাদপত্র ও সাহিত্য";
+const Q=[
+{c:A,q:"ব্রাহ্মসমাজ কত খ্রিস্টাব্দে প্রতিষ্ঠিত হয়?",a:"১৮২৮ খ্রিস্টাব্দে",o:["১৮১৭ খ্রিস্টাব্দে","১৮২৯ খ্রিস্টাব্দে","১৮৩০ খ্রিস্টাব্দে"]},
+{c:A,q:"ব্রাহ্মসমাজ কে প্রতিষ্ঠা করেন?",a:"রাজা রামমোহন রায়"},
+{c:A,q:"কোন গভর্নর জেনারেলের আমলে সতীদাহ প্রথা নিবারণ আইন (১৮২৯ খ্রি.) পাস হয়?",a:"লর্ড উইলিয়াম বেন্টিঙ্ক",o:["লর্ড ক্যানিং","লর্ড কর্নওয়ালিস","লর্ড ডালহৌসি"]},
+{c:A,q:"কোন গভর্নর জেনারেলের আমলে বিধবাবিবাহ আইন পাস হয়?",a:"লর্ড ক্যানিং (১৮৫৬ খ্রি.)"},
+{c:A,q:"স্বামী বিবেকানন্দ কোথায় ও কবে বিশ্বধর্ম সম্মেলনে যোগ দেন?",a:"আমেরিকার শিকাগোতে, ১৮৯৩ খ্রিস্টাব্দে"},
+{c:A,q:"‘মানুষ জন্ম থেকেই মায়ের জন্য বলিপ্রদত্ত’ — উক্তিটি কার?",a:"স্বামী বিবেকানন্দের"},
+{c:A,q:"স্বামী বিবেকানন্দের লেখা কয়েকটি গ্রন্থের নাম লেখো।",a:"বর্তমান ভারত, পরিব্রাজক, প্রাচ্য ও পাশ্চাত্য ইত্যাদি"},
+{c:A,q:"নরেন্দ্রনাথ দত্তকে ‘বিবেকানন্দ’ উপাধি কে দিয়েছিলেন?",a:"খেতড়ির রাজা অজিত সিং",o:["শ্রীরামকৃষ্ণ পরমহংসদেব","কেশবচন্দ্র সেন","রাজা রামমোহন রায়"]},
+{c:A,q:"কে বাংলার নবজাগরণকে ‘নব পুনরুত্থান’ (New Resurrection) বলেছেন?",a:"কিশোরীচাঁদ মিত্র"},
+{c:A,q:"বাংলায় কোন শতককে ‘নবজাগরণের শতক’ বলা হয়?",a:"উনবিংশ শতককে",o:["অষ্টাদশ শতককে","বিংশ শতককে","ষোড়শ শতককে"]},
+{c:B,q:"‘বামাবোধিনী’ পত্রিকার সম্পাদক ছিলেন —",a:"উমেশচন্দ্র দত্ত",o:["শিশির কুমার ঘোষ","কৃষ্ণদাস মজুমদার","দ্বারকানাথ বিদ্যাভূষণ"]},
+{c:B,q:"‘বামাবোধিনী’ পত্রিকাটি ছিল —",a:"মাসিক",o:["দৈনিক","সাপ্তাহিক","পাক্ষিক"]},
+{c:B,q:"কবি ঈশ্বরচন্দ্র গুপ্ত কোন পত্রিকার সম্পাদনা করতেন?",a:"সংবাদ প্রভাকর",o:["সম্বাদ কৌমুদী","সমাচার চন্দ্রিকা","তত্ত্ববোধিনী পত্রিকা"]},
+{c:B,q:"‘নীলদর্পণ’ নাটকের লেখক কে?",a:"দীনবন্ধু মিত্র",o:["মাইকেল মধুসূদন দত্ত","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","হরিশচন্দ্র মুখোপাধ্যায়"]},
+{c:B,q:"‘নীলদর্পণ’ নাটকের ইংরেজি অনুবাদ কে করেন?",a:"মাইকেল মধুসূদন দত্ত",o:["দীনবন্ধু মিত্র","রেভাঃ জেমস লং","কালীপ্রসন্ন সিংহ"]},
+{c:B,q:"‘নীলদর্পণ’ নাটকের ইংরেজি অনুবাদের প্রকাশক কে ছিলেন?",a:"রেভাঃ জেমস লং",o:["লর্ড ক্যানিং","মাইকেল মধুসূদন দত্ত","দীনবন্ধু মিত্র"]}
+];
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+let mode=1,list=[],i=0,score=0,wrong=[],shown=false;
+const chs=["সব অধ্যায়",...new Set(Q.map(x=>x.c))];
+$("ch").innerHTML=chs.map((c,k)=>`<option value="${k?c:""}">${c}</option>`).join("");
+function tab(m){mode=m;$("t1").className=m==1?"on":"";$("t2").className=m==2?"on":"";$("cntBox").className=m==1?"":"hide";$("setup").classList.remove("hide");$("stage").innerHTML="";}
+function start(){
+ const c=$("ch").value;let pool=Q.filter(x=>!c||x.c==c);
+ if(!pool.length){$("stage").innerHTML='<div class="card">এই অধ্যায়ে এখনো প্রশ্ন নেই।</div>';return}
+ list=shuf(pool);if(mode==1)list=list.slice(0,+$("cnt").value);
+ i=0;score=0;wrong=[];$("setup").classList.add("hide");mode==1?test():flash();
+}
+function test(){
+ if(i>=list.length)return result();
+ const x=list[i];shown=false;
+ let h=`<div class="card"><div class="meta">প্রশ্ন ${bn(i+1)} / ${bn(list.length)} · ${x.c}</div><div class="q">${x.q}</div>`;
+ if(x.o){h+=shuf([x.a,...x.o]).map(t=>`<button class="opt" data-t="${t}">${t}</button>`).join("")}
+ else h+=`<button class="main" id="rv">উত্তর দেখো</button><div id="ans"></div>`;
+ $("stage").innerHTML=h+"</div>";
+ if(x.o)document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,x));
+ else $("rv").onclick=()=>reveal(x);
+}
+function pick(b,x){
+ if(shown)return;shown=true;const ok=b.dataset.t==x.a;
+ document.querySelectorAll(".opt").forEach(o=>{if(o.dataset.t==x.a)o.classList.add("ok");});
+ if(!ok)b.classList.add("bad");
+ ok?score++:wrong.push(x);next();
+}
+function reveal(x){
+ $("rv").remove();
+ $("ans").innerHTML=`<div class="ans"><b>উত্তর:</b> ${x.a}</div><div class="row"><button id="y">ঠিক বলেছি</button><button id="n">ভুল হয়েছে</button></div>`;
+ $("y").onclick=()=>{score++;i++;test()};$("n").onclick=()=>{wrong.push(x);i++;test()};
+}
+function next(){
+ const d=document.createElement("button");d.className="main";d.textContent=i+1<list.length?"পরের প্রশ্ন":"ফলাফল দেখো";
+ d.onclick=()=>{i++;test()};$("stage").firstChild.appendChild(d);d.focus();
+}
+function result(){
+ let h=`<div class="card"><div class="meta">তোমার স্কোর</div><div class="score">${bn(score)} / ${bn(list.length)}</div>`;
+ if(wrong.length)h+=`<p>যেগুলো আবার পড়বে:</p>`+wrong.map(x=>`<div class="ans" style="background:var(--badB);border-color:var(--bad);margin-bottom:8px">${x.q}<br><b>${x.a}</b></div>`).join("");
+ else h+="<p>সবকটি ঠিক! চমৎকার।</p>";
+ $("stage").innerHTML=h+`<button class="main" onclick="start()">নতুন টেস্ট দাও</button></div>`;
+}
+function flash(){
+ const x=list[i%list.length];let up=false;
+ $("stage").innerHTML=`<div class="meta">কার্ড ${bn(i%list.length+1)} / ${bn(list.length)} · ট্যাপ করলে উত্তর দেখাবে</div><button class="card flash" id="fc" style="width:100%"><span class="q">${x.q}</span></button><button class="main" id="nx">পরের কার্ড</button>`;
+ $("fc").onclick=()=>{up=!up;$("fc").innerHTML=up?`<span class="q" style="color:var(--ok)">${x.a}</span>`:`<span class="q">${x.q}</span>`};
+ $("nx").onclick=()=>{i++;flash()};
+}
+</script>
+</body>
+</html>
