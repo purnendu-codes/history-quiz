@@ -1,3 +1,7 @@
 questions-geography.txt
 questions-history.txt
 questions-lifescience.txt
+questions-lifescience-2a.txt
+questions-lifescience-2b.txt
+questions-lifescience-2c.txt
+questions-lifescience-2d.txt
