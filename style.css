@@ -1,0 +1,40 @@
+:root{--bg:#eaf1f7;--card:#fff;--ink:#16233a;--mute:#5b6b82;--acc:#0f6b8a;--accT:#fff;--ok:#16794c;--okB:#dff3e8;--bad:#b3261e;--badB:#fbe3e1;--line:#c9d6e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1726;--card:#17233a;--ink:#e8eef7;--mute:#9db0c8;--acc:#5cc3e4;--accT:#06202b;--ok:#6fdca4;--okB:#123826;--bad:#ff9a92;--badB:#42201e;--line:#2b3b57}}
+:root[data-theme="dark"]{--bg:#0e1726;--card:#17233a;--ink:#e8eef7;--mute:#9db0c8;--acc:#5cc3e4;--accT:#06202b;--ok:#6fdca4;--okB:#123826;--bad:#ff9a92;--badB:#42201e;--line:#2b3b57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:18px;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:30px;font-weight:800;margin:6px 0 2px;cursor:pointer}
+h1 span{color:var(--acc)}
+h2{font-size:20px;margin:14px 0 8px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+button{font:inherit;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;display:block;width:100%;margin-top:10px;transition:transform .15s,background .2s}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--accT);font-weight:700;text-align:center}
+button.sm{width:auto;display:inline-block;padding:6px 12px;font-size:15px;margin:0 6px 0 0}
+button.on{border-color:var(--acc);background:var(--okB)}
+button[disabled]{opacity:.45;cursor:default}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.scr{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.opt.ok{background:var(--okB);border-color:var(--ok);animation:pop .35s}
+.opt.bad{background:var(--badB);border-color:var(--bad);animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.meta{color:var(--mute);font-size:14px}
+.q{font-size:20px;font-weight:700;margin:6px 0}
+.ans{margin-top:10px;padding:12px;border-radius:10px;background:var(--okB);border-left:6px solid var(--ok)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;border:2px solid var(--line);font-size:14px;margin:4px 6px 0 0}
+.pill.on{border-color:var(--acc);background:var(--okB)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok);transition:width .6s}
+.time{font-weight:800;font-variant-numeric:tabular-nums}.time.low{color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.score{font-size:46px;font-weight:800;color:var(--acc);animation:pop .6s}
+.cf{position:fixed;top:-20px;font-size:24px;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.flash{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a{color:var(--acc)}
+.foot{text-align:center;margin:24px 0 8px;font-size:14px}
